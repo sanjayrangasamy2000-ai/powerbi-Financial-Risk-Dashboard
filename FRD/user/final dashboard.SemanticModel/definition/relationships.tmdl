@@ -1,0 +1,18 @@
+relationship AutoDetected_540a27d4-9511-475c-8daf-8ecb081c4c65
+	fromColumn: Loan_Details.Customer_ID
+	toColumn: Customer_Details.Customer_ID
+
+relationship 1aedecf8-3a6b-4c1a-bfe8-90abb2735ab0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_0fec4390-f582-4a13-8495-3a7c47fa63a7.Date
+
+relationship c92c65f9-ad87-5778-ed7a-a96562b761a7
+	fromColumn: Loan_Details.Issue_Date
+	toColumn: Date.Date
+
+relationship 72b69006-90e5-443e-bc72-57e6b82b2a85
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customer_Details.'Loan_Details.Issue_Date'
+	toColumn: LocalDateTable_ae90486d-82ee-4564-8b63-4f28e4960f17.Date
+

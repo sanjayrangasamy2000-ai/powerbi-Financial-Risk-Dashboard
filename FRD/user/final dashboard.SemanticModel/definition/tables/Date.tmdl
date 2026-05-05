@@ -1,0 +1,43 @@
+table Date
+	lineageTag: 1eb7a70c-fe92-4066-a1ea-8b03c9ee8297
+
+	column Date
+		formatString: General Date
+		lineageTag: a148f59a-0d57-4d30-98a2-77b809e9b3fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 1aedecf8-3a6b-4c1a-bfe8-90abb2735ab0
+			defaultHierarchy: LocalDateTable_0fec4390-f582-4a13-8495-3a7c47fa63a7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = MONTH('Date'[Date])
+		formatString: 0
+		lineageTag: dcc489c9-0959-4633-8d39-67430cf7c8e0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT('Date'[Date],"MMMM")
+		lineageTag: f505a6c0-2d08-4940-9410-1263621ecdd3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Date'[Date].[Date])
+		formatString: 0
+		lineageTag: 44da03ce-bcf9-4ad0-a0a7-d2b66159e6cf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = CalendarAuto()
+
+	annotation PBI_Id = 15d60253df2c419e9eed9be1b3aa5788
+

@@ -1,0 +1,213 @@
+table Customer_Details
+	lineageTag: b7e7ef4e-6cf3-4308-80e8-fbb0ecee7af9
+
+	column Customer_ID
+		dataType: string
+		lineageTag: 75013cce-23dd-4a37-8c69-167a39967864
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: a0b4ad4c-32ae-445d-8877-5bf76e4f3b74
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 975a68c5-351c-4c7f-a9c3-1eee42e752c7
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: c30a3568-5b30-4907-897b-47315dc436e9
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Income
+		dataType: int64
+		formatString: 0
+		lineageTag: 835acc43-12d2-4276-bf57-8cf360116334
+		summarizeBy: sum
+		sourceColumn: Income
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employment_Status
+		dataType: string
+		lineageTag: 1d423550-2142-4c44-9827-0efa4f9221a2
+		summarizeBy: none
+		sourceColumn: Employment_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education_Level
+		dataType: string
+		lineageTag: 2e3382e0-9b0f-4a6d-96e3-0c5099bf6004
+		summarizeBy: none
+		sourceColumn: Education_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Credit_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 016115ef-5f01-4b93-93b1-b071fac484f9
+		summarizeBy: sum
+		sourceColumn: Credit_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Groups'
+		dataType: string
+		lineageTag: e164f45c-4d87-4f69-b45c-aa9acac0ffb6
+		summarizeBy: none
+		sourceColumn: Age Groups
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Score Buckets'
+		dataType: string
+		lineageTag: b7335340-ac1b-4fa3-aa70-bfb49a617293
+		summarizeBy: none
+		sourceColumn: Credit Score Buckets
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Buckets'
+		dataType: string
+		lineageTag: 8ffe6d0a-3f0f-44ab-822c-04ec15339bd8
+		summarizeBy: none
+		sourceColumn: Income Buckets
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan_Details.Loan_ID'
+		dataType: string
+		lineageTag: 54be71f1-1c99-4ea6-9d54-589a2539dcfd
+		summarizeBy: none
+		sourceColumn: Loan_Details.Loan_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan_Details.Loan_Amount'
+		dataType: int64
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: e4adb493-8970-4085-9dae-0d5251ab314f
+		summarizeBy: sum
+		sourceColumn: Loan_Details.Loan_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column 'Loan_Details.Interest_Rate'
+		dataType: double
+		lineageTag: 429df230-dcd3-429c-86e6-e9d172da954d
+		summarizeBy: sum
+		sourceColumn: Loan_Details.Interest_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Loan_Details.Term'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4829ae5c-683d-45e3-96f6-942324613276
+		summarizeBy: sum
+		sourceColumn: Loan_Details.Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan_Details.Loan_Type'
+		dataType: string
+		lineageTag: 929b8729-d457-4ad2-95f3-815b0dea832e
+		summarizeBy: none
+		sourceColumn: Loan_Details.Loan_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan_Details.Issue_Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aeb6e840-c96a-4c45-8527-b7d6d2cc1847
+		summarizeBy: none
+		sourceColumn: Loan_Details.Issue_Date
+
+		variation Variation
+			isDefault
+			relationship: 72b69006-90e5-443e-bc72-57e6b82b2a85
+			defaultHierarchy: LocalDateTable_ae90486d-82ee-4564-8b63-4f28e4960f17.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Loan_Details.Status'
+		dataType: string
+		lineageTag: 53c2e38d-aa82-4a66-b430-d8e550e5a550
+		summarizeBy: none
+		sourceColumn: Loan_Details.Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan_Details.Monthly_Installment'
+		dataType: double
+		lineageTag: 67f4df3d-65f3-4772-9ae9-adca5c0649e9
+		summarizeBy: sum
+		sourceColumn: Loan_Details.Monthly_Installment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Risk Category'
+		dataType: string
+		lineageTag: f4b4c7a2-0d52-4e05-a414-f734cef537cd
+		summarizeBy: none
+		sourceColumn: Risk Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer_Details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Sanjay Rangasamy\Downloads\QUESTION_Modeling3POWERBI.xlsx"), null, true),
+				    Customer_Details_Sheet = Source{[Item="Customer_Details",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Customer_Details_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer_ID", type text}, {"Name", type text}, {"Age", Int64.Type}, {"Gender", type text}, {"Income", Int64.Type}, {"Employment_Status", type text}, {"Education_Level", type text}, {"Credit_Score", Int64.Type}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Customer_ID"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"Customer_ID", "Name", "Age", "Gender", "Income", "Employment_Status", "Education_Level", "Credit_Score"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Errors",{{"Age", Int64.Type}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type1", "Age Groups", each if [Age] <= 25 then "Young" else if [Age] <= 45 then "Middle-aged" else if [Age] <= 58 then "Senior" else "Elder"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Age Groups", type text}}),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Changed Type2", "Credit Score Buckets", each if [Credit_Score] <= 579 then "Poor" else if [Credit_Score] <= 669 then "Fair" else if [Credit_Score] <= 739 then "Good" else if [Credit_Score] <= 799 then "Very Good" else "Excellent"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Credit Score Buckets", type text}}),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Changed Type3", "Income Buckets", each if [Income] <= 50000 then "Low" else if [Income] <= 110000 then "Medium" else " High"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Conditional Column2",{{"Income Buckets", type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type4", {"Customer_ID"}, Loan_Details, {"Customer_ID"}, "Loan_Details", JoinKind.Inner),
+				    #"Expanded Loan_Details" = Table.ExpandTableColumn(#"Merged Queries", "Loan_Details", {"Loan_ID", "Loan_Amount", "Interest_Rate", "Term", "Loan_Type", "Issue_Date", "Status", "Monthly_Installment"}, {"Loan_Details.Loan_ID", "Loan_Details.Loan_Amount", "Loan_Details.Interest_Rate", "Loan_Details.Term", "Loan_Details.Loan_Type", "Loan_Details.Issue_Date", "Loan_Details.Status", "Loan_Details.Monthly_Installment"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Expanded Loan_Details", {"Customer_ID"}),
+				    #"Added Conditional Column3" = Table.AddColumn(#"Removed Duplicates1", "Risk Category", each if [Credit_Score] < 580 then "High Risk" else if [Credit_Score] < 670 then "Moderate Risk" else if [Credit_Score] < 740 then "Low Risk" else "Very Low Risk"),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Conditional Column3",{{"Risk Category", type text}})
+				in
+				    #"Changed Type5"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

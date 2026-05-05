@@ -1,0 +1,106 @@
+table Loan_Details
+	lineageTag: 5201512f-b364-4181-a16e-05993caf7f99
+
+	column Loan_ID
+		dataType: string
+		lineageTag: fd6ed5db-190c-43cf-ad66-7c46915c623d
+		summarizeBy: none
+		sourceColumn: Loan_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: string
+		lineageTag: 3170d65b-8501-4fc4-b4d5-e56093aa4702
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan_Amount
+		dataType: int64
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 48488660-c7e5-4a9e-97e5-436d3e3d3190
+		summarizeBy: sum
+		sourceColumn: Loan_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column Interest_Rate
+		dataType: double
+		lineageTag: 9ab68450-39bc-499d-9d04-cef347b91c4f
+		summarizeBy: sum
+		sourceColumn: Interest_Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Term
+		dataType: int64
+		formatString: 0
+		lineageTag: fcf69554-ff11-4ba5-b783-ffeedc3d5206
+		summarizeBy: sum
+		sourceColumn: Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan_Type
+		dataType: string
+		lineageTag: bc493e46-e75d-42ec-af53-577d144b97cf
+		summarizeBy: none
+		sourceColumn: Loan_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Issue_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 10629622-a40b-4db7-a991-da43106d363c
+		summarizeBy: none
+		sourceColumn: Issue_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 11730fa9-4dc7-4d5b-8087-3c12d889476a
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monthly_Installment
+		dataType: double
+		lineageTag: cb33e36e-1700-4577-a86f-de21354f1ece
+		summarizeBy: sum
+		sourceColumn: Monthly_Installment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Loan_Details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Sanjay Rangasamy\Downloads\QUESTION_Modeling3POWERBI.xlsx"), null, true),
+				    Loan_Details_Sheet = Source{[Item="Loan_Details",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Loan_Details_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Loan_ID", type text}, {"Customer_ID", type text}, {"Loan_Amount", Int64.Type}, {"Interest_Rate", type number}, {"Term", Int64.Type}, {"Loan_Type", type text}, {"Issue_Date", type date}, {"Status", type text}, {"Monthly_Installment", type number}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"Loan_ID"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"Loan_ID", "Customer_ID", "Loan_Amount", "Interest_Rate", "Term", "Loan_Type", "Issue_Date", "Status", "Monthly_Installment"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Errors",{{"Loan_Amount", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

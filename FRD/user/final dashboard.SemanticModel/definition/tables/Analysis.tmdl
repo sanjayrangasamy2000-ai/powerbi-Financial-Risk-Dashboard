@@ -1,0 +1,89 @@
+table Analysis
+	lineageTag: 62108b6d-e8be-475a-81a6-e16abf2a3305
+
+	measure 'Total Loan Amount' = sum(Loan_Details[Loan_Amount])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 2da2d2b3-ac40-42c7-92d8-a850aa4c3b5b
+
+	measure 'Average Interest Rate' = AVERAGE(Loan_Details[Interest_Rate])
+		lineageTag: e8cd9909-aba8-4487-b962-2ea68623b713
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Monthly Installment' = AVERAGE(Loan_Details[Monthly_Installment])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4b88cb13-fd65-4e9b-b007-7d96b2f7d554
+
+	measure 'Loan Status Count' = COUNTROWS(Loan_Details)
+		formatString: 0
+		lineageTag: e7f6c46e-323d-424b-9097-ec14d6f8904e
+
+	measure 'Total Customers' = COUNTA(Customer_Details[Customer_ID])
+		formatString: 0
+		lineageTag: 7d1ae5f6-3e21-455a-93d0-7c1ce809d167
+
+	measure 'Average Age' = AVERAGE(Customer_Details[Age])
+		lineageTag: cb3a67cc-20e3-437e-ba34-5c39cfc04a3c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Income' = AVERAGE(Customer_Details[Income])
+		lineageTag: 373c430a-c420-4b89-a9e0-55a1a8273c58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Defaulted_Loans =
+			CALCULATE(
+			    COUNTROWS(Loan_Details),
+			    Loan_Details[Status] = "Defaulted"
+			)
+		formatString: 0
+		lineageTag: 267013f3-f351-4029-ae86-0c3138ad086f
+
+	measure Defaulted_Loan_Amount = ```
+			CALCULATE(
+			    SUM(loan_details[loan_amount]),
+			    FILTER(loan_details, loan_details[status] = "defaulted")
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 16f63ed6-0cdc-4f55-827f-f70c6ee16921
+
+	measure High_Risk_Loan_Amount = ```
+			CALCULATE(
+			    SUM(Loan_Details[Loan_Amount]),
+			    FILTER(Customer_Details,Customer_Details[Risk Category]="High Risk")
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 76b1f621-ba61-494c-9f47-51f3ad0794b4
+
+	measure High_Risk_Loans =
+			CALCULATE(
+			    COUNTROWS(Loan_Details),
+			    Customer_Details[Risk Category]="High Risk"
+			)
+		formatString: 0
+		lineageTag: 043289d8-3ae3-4970-a0b3-7a15b91eaca7
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: a9efd558-9f75-4232-b68c-cefd374070ea
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Analysis = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = a441814aa0184af196a947f7186fd951
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "2ec8dfd9a6d610cdaab4",
+  "position": {
+    "x": 20.58325935107791,
+    "y": 9.6055210305030236,
+    "z": 3000,
+    "height": 69.9830817936649,
+    "width": 1245.9732993852494,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Customer Demographics",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Nunito",
+                      "fontSize": "28pt",
+                      "textDecoration": "underline",
+                      "color": "#3c3c3c"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
